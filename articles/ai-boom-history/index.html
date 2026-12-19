@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIブームの歴史：3回の盛り上がりと2回の冬 | Gen Okuyama</title>
+  <meta name="description" content="G検定の学習記録。第1次から第3次までの AI ブームが、なぜ起きてなぜ終わったのかを、図と質問形式で整理します。">
+  <link rel="stylesheet" href="../article.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <a class="brand" href="../../index.html">Gen Okuyama</a>
+      <ul class="nav-links">
+        <li><a href="#overview">全体像</a></li>
+        <li><a href="#first">第1次</a></li>
+        <li><a href="#second">第2次</a></li>
+        <li><a href="#third">第3次</a></li>
+        <li><a href="#summary">まとめ</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="container hero">
+    <div>
+      <p class="eyebrow">G検定 学習記録 #2</p>
+      <h1><span>AIブームの歴史：</span><span>3回の盛り上がりと</span><span>2回の冬</span></h1>
+      <p class="lead">4つに分けた出題範囲の1つ目、「AI の歴史と基本」から始めます。AI に説明してもらい、気になったところを質問しながら学んだ内容を、そのやり取りも含めてまとめました。</p>
+      <p class="date"><time datetime="2026-12-19">2026年12月19日</time></p>
+    </div>
+    <aside class="highlights">
+      <h2>この記事で覚える用語</h2>
+      <ul>
+        <li><span class="hl-mark"></span><div><div class="hl-label">第1次ブーム</div><div class="hl-text">探索と推論／トイ・プロブレム</div></div></li>
+        <li><span class="hl-mark"></span><div><div class="hl-label">第2次ブーム</div><div class="hl-text">エキスパートシステム／知識獲得のボトルネック</div></div></li>
+        <li><span class="hl-mark"></span><div><div class="hl-label">第3次ブーム</div><div class="hl-text">機械学習／ディープラーニング</div></div></li>
+      </ul>
+    </aside>
+  </header>
+
+  <main>
+    <section class="section alt" id="overview">
+      <div class="container">
+        <h2 class="section-title">全体像：期待と失望の繰り返し</h2>
+        <div class="text">
+          <p>AI は、ずっと右肩上がりで発展してきたわけではありません。期待が高まる「ブーム」と、研究が下火になる「冬の時代」を繰り返してきました。</p>
+        </div>
+        <figure class="fig wave">
+          <figcaption>図1　3回のブームと2回の冬<small>波の高さと幅はイメージで、実際の数値ではありません</small></figcaption>
+          <svg viewBox="0 0 530 120" preserveAspectRatio="none" role="img" aria-label="ブームと冬の時代が交互に来て、第3次ブームが続いていることを示す波の図">
+            <path d="M0 110 C30 110 35 30 65 30 S105 105 165 105 C200 105 200 22 265 22 S320 105 365 105 C420 105 420 10 530 8 L530 120 L0 120 Z" fill="var(--accent)" opacity="0.14"/>
+            <path d="M0 110 C30 110 35 30 65 30 S105 105 165 105 C200 105 200 22 265 22 S320 105 365 105 C420 105 420 10 530 8" fill="none" stroke="var(--accent)" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <div class="wave-labels">
+            <div><b>第1次</b>1950年代後半〜60年代<br>探索と推論</div>
+            <div class="winter"><b>冬</b></div>
+            <div><b>第2次</b>1980年代<br>知識</div>
+            <div class="winter"><b>冬</b></div>
+            <div><b>第3次</b>2000年代〜<br>機械学習</div>
+          </div>
+        </figure>
+        <p class="note">年代の区切りは資料によって少し違います。ここでは総務省の情報通信白書を参考にしました。2022年頃からの生成 AI の普及を「第4次」と呼ぶこともあります。</p>
+      </div>
+    </section>
+
+    <section class="section" id="first">
+      <div class="container">
+        <h2 class="section-title">第1次AIブーム：探索と推論</h2>
+        <div class="text">
+          <p>1956年のダートマス会議で「人工知能」という言葉が生まれ、1950年代後半から60年代にかけて最初のブームが来ました。中心になったのは「探索」と「推論」です。迷路やパズルのようにルールがはっきりした問題を、コンピュータが場合分けしながら解けるようになりました。</p>
+        </div>
+        <figure class="fig">
+          <figcaption>図2　探索のイメージ<small>分かれ道を順番に試して、ゴールまでの道を見つける</small></figcaption>
+          <svg viewBox="0 0 360 200" style="max-width:480px;margin:0 auto" role="img" aria-label="スタートから枝分かれする道のうち、1本だけがゴールにつながる木の図">
+            <g fill="none" stroke="var(--border)" stroke-width="2">
+              <path d="M180 34 L80 96 M80 96 L40 160 M80 96 L120 160 M280 96 L320 160"/>
+            </g>
+            <path d="M180 34 L280 96 L240 160" fill="none" stroke="var(--accent)" stroke-width="3"/>
+            <g fill="var(--surface)" stroke="var(--muted)" stroke-width="2">
+              <circle cx="80" cy="96" r="8"/><circle cx="40" cy="160" r="8"/><circle cx="120" cy="160" r="8"/><circle cx="320" cy="160" r="8"/>
+            </g>
+            <g fill="var(--accent)"><circle cx="180" cy="34" r="8"/><circle cx="280" cy="96" r="8"/><circle cx="240" cy="160" r="8"/></g>
+            <g text-anchor="middle">
+              <text x="180" y="16">スタート</text><text x="240" y="188">ゴール</text>
+              <text x="40" y="188">行き止まり</text><text x="120" y="188">行き止まり</text><text x="320" y="188">行き止まり</text>
+            </g>
+          </svg>
+        </figure>
+        <div class="text"><p>ところが、解けたのは簡単な問題だけでした。こうした問題は「トイ・プロブレム（おもちゃの問題）」と呼ばれます。現実の複雑な問題には歯が立たず、ブームは終わりました。</p></div>
+
+        <div class="qa">
+          <div class="q"><b>Gen</b><p>なぜブームが終わったんですか？</p></div>
+          <div><b><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/claude/claude-original.svg" alt="" width="18" height="18">Claude</b><p>一番の理由は、期待と現実の差です。現実の問題は選択肢が多すぎて、組み合わせが爆発的に増えます。当時のコンピュータでは計算しきれず、研究資金も減って冬の時代に入りました。</p></div>
+        </div>
+
+        <div class="text"><p>「爆発的に増える」とはどのくらいなのか。すべての都市を1回ずつ回って出発点に戻る道順が、何通りあるかで見てみます。</p></div>
+        <figure class="fig">
+          <figcaption>図3　都市の数と、回る道順の数<small>棒の長さは通り数の「桁数」。1桁長くなるごとに10倍になります</small></figcaption>
+          <div class="bars">
+            <div>5都市</div><div class="bar" style="--v:11.8"><span>12通り</span></div>
+            <div>10都市</div><div class="bar" style="--v:35.3"><span>約18万通り</span></div>
+            <div>15都市</div><div class="bar" style="--v:64.7"><span>約436億通り</span></div>
+            <div>20都市</div><div class="bar" style="--v:100"><span>約6京通り</span></div>
+          </div>
+        </figure>
+        <p class="note">逆回りは同じ道順として数え、(都市数 − 1)! ÷ 2 で計算しています。</p>
+      </div>
+    </section>
+
+    <section class="section alt" id="second">
+      <div class="container">
+        <h2 class="section-title">第2次AIブーム：知識を教え込む</h2>
+        <div class="text">
+          <p>1980年代のブームの主役は「エキスパートシステム」です。専門家の知識を「もし〜なら、〜である」というルールにして、コンピュータに教え込みます。</p>
+          <p>代表例の MYCIN は、血液の感染症を診断し、使う抗生物質を提案するシステムです。ブームより少し前の1970年代に、スタンフォード大学で作られました。</p>
+        </div>
+        <figure class="fig">
+          <figcaption>図4　エキスパートシステムの仕組みと弱点</figcaption>
+          <div class="flow">
+            <div><b>専門家</b><small>経験や勘も含む知識</small></div><i>→</i>
+            <div class="hot"><b>ルールにする</b><small>ここが追いつかない<br>＝知識獲得の<br>ボトルネック</small></div><i>→</i>
+            <div><b>コンピュータ</b><small>ルールをもとに推論</small></div><i>→</i>
+            <div><b>答え</b><small>診断や提案</small></div>
+          </div>
+        </figure>
+        <div class="text"><p>弱点は、知識を人の手で集めてルールにしなければならないことでした。専門家の知識をすべて書き出すのは大変で、作業が追いつきません。これを「知識獲得のボトルネック」と呼びます。こうして2回目の冬が来ました。</p></div>
+
+        <div class="qa">
+          <div class="q"><b>Gen</b><p>MYCIN は何の略？</p></div>
+          <div><b><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/claude/claude-original.svg" alt="" width="18" height="18">Claude</b><p>実は略語ではありません。抗生物質の名前によくある「〜マイシン（-mycin）」が由来です。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="third">
+      <div class="container">
+        <h2 class="section-title">第3次AIブーム：データから学ぶ</h2>
+        <div class="text"><p>2000年代からの第3次ブームでは、「機械学習」と「ディープラーニング」が中心になりました。第2次との大きな違いは、人がルールを書くのではなく、コンピュータがデータから学ぶことです。</p></div>
+        <figure class="fig">
+          <figcaption>図5　第2次と第3次の違い</figcaption>
+          <p class="flow-title">第2次：人がルールを書く</p>
+          <div class="flow"><div><b>専門家の知識</b></div><i>→</i><div class="hot"><b>人がルールを書く</b></div><i>→</i><div><b>答え</b></div></div>
+          <p class="flow-title">第3次：データから学ぶ</p>
+          <div class="flow"><div><b>大量のデータ</b></div><i>→</i><div class="hot"><b>コンピュータが学ぶ</b></div><i>→</i><div><b>答え</b></div></div>
+        </figure>
+        <div class="text"><p>流れを決定づけたのが、2012年の画像認識コンテスト「ILSVRC」です。ディープラーニングを使ったチームのモデル（AlexNet）が、2位に大差をつけて優勝しました。</p></div>
+        <figure class="fig">
+          <figcaption>図6　ILSVRC 2012 の誤り率<small>低いほど良い。候補を5つ挙げても正解が入っていなかった割合</small></figcaption>
+          <div class="bars">
+            <div>1位<br>AlexNet</div><div class="bar" style="--v:58.4"><span><b>15.3%</b></span></div>
+            <div>2位</div><div class="bar sub" style="--v:100"><span>26.2%</span></div>
+          </div>
+        </figure>
+        <div class="text"><p>インターネットで大量のデータが集まるようになったこと、コンピュータの計算が速くなったことも追い風でした。</p></div>
+      </div>
+    </section>
+
+    <section class="section alt" id="summary">
+      <div class="container">
+        <h2 class="section-title">まとめ</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th></th><th>中心になった技術</th><th>終わった理由</th></tr></thead>
+            <tbody>
+              <tr><th>第1次</th><td>探索と推論</td><td>トイ・プロブレムしか解けなかった</td></tr>
+              <tr><th>第2次</th><td>エキスパートシステム</td><td>知識獲得のボトルネック</td></tr>
+              <tr><th>第3次</th><td>機械学習、ディープラーニング</td><td>（現在まで続く）</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-title">確認の例題</h3>
+        <div class="quiz">
+          <p>第1次AIブームが終わった主な理由として、最も適切なものはどれでしょう？</p>
+          <ol>
+            <li>インターネットが普及していなかったから</li>
+            <li>迷路やパズルのような簡単な問題しか解けず、現実の複雑な問題を解けなかったから</li>
+            <li>ディープラーニングの計算に必要な GPU がなかったから</li>
+            <li>法律で AI の研究が禁止されたから</li>
+          </ol>
+          <details><summary>答えを見る</summary><p><b>正解は2番</b>。「トイ・プロブレム」という用語とセットで覚えておきます。私も正解できました。</p></details>
+        </div>
+        <p class="note">学習用に AI が作った問題です。実際の過去問の一部は <a href="https://www.jdla.org/certificate/general/issues/" target="_blank" rel="noopener">JDLA の例題・過去問ページ</a> で公開されています。</p>
+
+        <h3 class="sub-title">参考資料</h3>
+        <ul class="sources">
+          <li><a href="https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/h28/html/nc142120.html" target="_blank" rel="noopener">総務省 平成28年版 情報通信白書「人工知能（AI）研究の歴史」</a></li>
+          <li><a href="https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r06/html/nd131110.html" target="_blank" rel="noopener">総務省 令和6年版 情報通信白書「第1〜3次AIブームと冬の時代」</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/Mycin" target="_blank" rel="noopener">Wikipedia "Mycin"（英語）</a></li>
+          <li><a href="https://papers.nips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf" target="_blank" rel="noopener">Krizhevsky ほか "ImageNet Classification with Deep Convolutional Neural Networks"（英語）</a></li>
+        </ul>
+        <a class="btn" href="../g-kentei/index.html">← 前の記事</a>
+        <a class="btn" href="../../index.html#articles">記事一覧</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container">© 2026 Gen Okuyama</div></footer>
+</body>
+</html>

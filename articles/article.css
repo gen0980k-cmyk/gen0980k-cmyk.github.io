@@ -1,0 +1,152 @@
+/* 記事ページ共通のスタイル */
+/* 色と部品はポートフォリオ（../index.html）に合わせています */
+:root {
+  --bg: #f7f7f5; --bg-alt: #efefec; --surface: #ffffff; --text: #1d1d1f; --muted: #6b6b70;
+  --border: #e2e2de; --accent: #2f6fde; --nav-h: 56px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141416; --bg-alt: #1a1a1d; --surface: #202024; --text: #ececef; --muted: #9a9aa2;
+    --border: #2e2e34; --accent: #6c9cf0;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 12px); }
+body {
+  margin: 0; background: var(--bg); color: var(--text); line-height: 1.8;
+  font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+a { color: inherit; }
+.container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+.text { max-width: 720px; }
+.text p { margin: 0 0 1.1em; }
+.text p:last-child { margin-bottom: 0; }
+
+.nav {
+  position: sticky; top: 0; z-index: 10; height: var(--nav-h);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.nav .container { height: 100%; display: flex; align-items: center; gap: 24px; }
+.brand { font-weight: 700; text-decoration: none; white-space: nowrap; }
+.nav-links {
+  display: flex; gap: 4px; margin: 0 0 0 auto; padding: 0; list-style: none;
+  overflow-x: auto; scrollbar-width: none;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-links a {
+  display: block; padding: 6px 10px; border-radius: 8px; text-decoration: none;
+  font-size: 0.9rem; color: var(--muted); white-space: nowrap;
+}
+.nav-links a:hover { color: var(--text); background: var(--bg-alt); }
+
+.hero { padding-top: 64px; padding-bottom: 56px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: start; }
+.eyebrow { color: var(--accent); font-weight: 600; font-size: 0.95rem; margin: 0; }
+.hero h1 { font-size: clamp(1.8rem, 4.6vw, 2.6rem); line-height: 1.3; margin: 6px 0 16px; }
+.hero h1 span { display: inline-block; }
+.lead { color: var(--muted); margin: 0 0 12px; }
+.date { color: var(--muted); font-size: 0.85rem; margin: 0; }
+
+.highlights { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.highlights h2 { margin: 0; padding: 12px 18px; font-size: 0.85rem; letter-spacing: 0.04em; background: var(--text); color: var(--bg); }
+.highlights ul { list-style: none; margin: 0; padding: 0; }
+.highlights li { display: flex; gap: 14px; padding: 12px 18px; border-top: 1px solid var(--border); }
+.highlights li:first-child { border-top: 0; }
+.hl-mark { flex: none; width: 10px; border-radius: 3px; background: var(--accent); }
+.hl-label { font-size: 0.75rem; color: var(--muted); }
+.hl-text { font-weight: 600; line-height: 1.5; }
+
+.section { padding: 56px 0; }
+.section.alt { background: var(--bg-alt); }
+.section-title { font-size: 1.6rem; margin: 0 0 20px; line-height: 1.4; }
+.sub-title { font-size: 1.05rem; margin: 32px 0 12px; }
+
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 24px 0; }
+.box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+.box h3 { margin: 0 0 8px; font-size: 1rem; padding-left: 10px; border-left: 4px solid var(--accent); line-height: 1.4; }
+.box p { color: var(--muted); font-size: 0.92rem; margin: 0; }
+
+.table-wrap { max-width: 720px; overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { text-align: left; padding: 10px 16px; border-top: 1px solid var(--border); vertical-align: top; }
+tr:first-child > * { border-top: 0; }
+thead th { color: var(--muted); font-size: 0.82rem; white-space: nowrap; }
+tbody + tbody th, tbody th { white-space: nowrap; }
+thead + tbody tr:first-child > * { border-top: 1px solid var(--border); }
+.note { color: var(--muted); font-size: 0.85rem; max-width: 720px; margin: 12px 0 0; }
+.text a, .note a { color: var(--accent); }
+
+.btn {
+  display: inline-block; padding: 9px 18px; border-radius: 8px; text-decoration: none; margin-top: 24px;
+  font-size: 0.9rem; font-weight: 600; border: 1px solid var(--border); background: var(--surface);
+}
+.btn:hover { border-color: var(--accent); }
+footer { border-top: 1px solid var(--border); padding: 24px 0; color: var(--muted); font-size: 0.82rem; }
+
+@media (max-width: 760px) {
+  .container { padding: 0 16px; }
+  .nav .container { gap: 12px; }
+  .brand { font-size: 0.95rem; }
+  .hero { grid-template-columns: 1fr; padding-top: 40px; padding-bottom: 40px; gap: 28px; }
+  .section { padding: 40px 0; }
+  .section-title { font-size: 1.35rem; }
+  .grid { grid-template-columns: 1fr; }
+  th, td { padding: 10px 12px; }
+}
+
+/* ---------- 図 ---------- */
+.fig { max-width: 720px; margin: 28px 0; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+.fig figcaption { font-weight: 700; font-size: 0.95rem; margin: 0 0 16px; line-height: 1.5; }
+.fig figcaption small { display: block; font-weight: 400; color: var(--muted); font-size: 0.82rem; }
+.fig svg { display: block; width: 100%; height: auto; }
+.fig text { fill: var(--text); font-size: 13px; font-family: inherit; }
+
+/* ブームの波 */
+.wave svg { height: 120px; }
+.wave-labels { display: grid; grid-template-columns: 1.3fr 0.7fr 1.3fr 0.7fr 1.3fr; text-align: center; font-size: 0.8rem; line-height: 1.45; margin-top: 10px; }
+.wave-labels b { display: block; font-size: 0.9rem; }
+.wave-labels .winter { color: var(--muted); }
+
+/* 流れ図 */
+.flow { display: flex; align-items: stretch; gap: 8px; }
+.flow > div { flex: 1; border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; font-size: 0.88rem; line-height: 1.5; }
+.flow > div b { display: block; }
+.flow > div small { color: var(--muted); }
+.flow > .hot { border: 2px solid var(--accent); }
+.flow > i { flex: none; align-self: center; color: var(--muted); font-style: normal; }
+.flow-title { font-size: 0.85rem; font-weight: 700; margin: 0 0 8px; }
+.flow + .flow-title { margin-top: 20px; }
+
+/* 横棒 */
+.bars { display: grid; grid-template-columns: auto 1fr; gap: 10px 12px; align-items: center; font-size: 0.88rem; }
+.bar { display: flex; align-items: center; gap: 8px; border-left: 1px solid var(--border); }
+.bar::before { content: ""; flex: none; height: 18px; width: calc(var(--v) * 0.68%); background: var(--bar, var(--accent)); border-radius: 0 4px 4px 0; }
+.bar.sub { --bar: var(--muted); }
+.bar span { white-space: nowrap; }
+
+/* 質問と答え */
+.qa { max-width: 720px; margin: 28px 0; display: grid; gap: 10px; }
+.qa > div { border-radius: 12px; padding: 14px 18px; border: 1px solid var(--border); background: var(--surface); }
+.qa > .q { justify-self: end; border-color: var(--accent); }
+.qa b { display: flex; align-items: center; gap: 6px; color: var(--accent); font-size: 0.8rem; }
+.qa p { margin: 0; }
+
+/* 例題 */
+.quiz { max-width: 720px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+.quiz p { margin: 0 0 10px; }
+.quiz ol { margin: 0 0 14px; padding-left: 1.6em; }
+.quiz summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.quiz details p { margin: 10px 0 0; }
+.sources { font-size: 0.88rem; padding-left: 1.3em; margin: 0; max-width: 720px; }
+.sources a { color: var(--accent); }
+
+@media (max-width: 760px) {
+  .fig { padding: 16px; }
+  .wave svg { height: 84px; }
+  .wave-labels { font-size: 0.7rem; }
+  .wave-labels b { font-size: 0.78rem; }
+  .flow { flex-direction: column; }
+  .flow > i { transform: rotate(90deg); line-height: 1; }
+}
