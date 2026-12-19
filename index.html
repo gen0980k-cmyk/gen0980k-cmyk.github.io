@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gen Okuyama | Portfolio</title>
+  <meta name="description" content="C++ 組み込みエンジニア Gen Okuyama のポートフォリオ">
+  <style>
+    :root {
+      --bg: #f7f7f5;
+      --bg-alt: #efefec;
+      --surface: #ffffff;
+      --text: #1d1d1f;
+      --muted: #6b6b70;
+      --border: #e2e2de;
+      --accent: #2f6fde;
+      --accent-soft: #e6eefc;
+      --dot-off: #dcdcd8;
+      --nav-h: 56px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141416;
+        --bg-alt: #1a1a1d;
+        --surface: #202024;
+        --text: #ececef;
+        --muted: #9a9aa2;
+        --border: #2e2e34;
+        --accent: #6c9cf0;
+        --accent-soft: #23304a;
+        --dot-off: #3a3a40;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 12px); }
+    body {
+      margin: 0; background: var(--bg); color: var(--text); line-height: 1.7;
+      font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+    a { color: inherit; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+    /* ---------- ナビゲーション ---------- */
+    .nav {
+      position: sticky; top: 0; z-index: 10; height: var(--nav-h);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav .container { height: 100%; display: flex; align-items: center; gap: 24px; }
+    .brand { font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .nav-links {
+      display: flex; gap: 4px; margin: 0 0 0 auto; padding: 0; list-style: none;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a {
+      display: block; padding: 6px 10px; border-radius: 8px; text-decoration: none;
+      font-size: 0.9rem; color: var(--muted); white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--bg-alt); }
+
+    /* ---------- ヒーロー ---------- */
+    .hero { padding-top: 64px; padding-bottom: 56px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: start; }
+    .eyebrow { color: var(--accent); font-weight: 600; font-size: 0.95rem; margin: 0; }
+    .hero h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); line-height: 1.15; margin: 6px 0 16px; letter-spacing: -0.01em; }
+    .bio { color: var(--muted); margin: 0 0 24px; max-width: 560px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-block; padding: 9px 18px; border-radius: 8px; text-decoration: none;
+      font-size: 0.9rem; font-weight: 600; border: 1px solid var(--border); background: var(--surface);
+    }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn:hover { border-color: var(--accent); }
+
+    .highlights { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .highlights h2 {
+      margin: 0; padding: 12px 18px; font-size: 0.85rem; letter-spacing: 0.04em;
+      background: var(--text); color: var(--bg);
+    }
+    .highlights ul { list-style: none; margin: 0; padding: 0; }
+    .highlights li { display: flex; gap: 14px; padding: 14px 18px; border-top: 1px solid var(--border); }
+    .highlights li:first-child { border-top: 0; }
+    .hl-mark { flex: none; width: 10px; border-radius: 3px; background: var(--accent); }
+    .hl-label { font-size: 0.75rem; color: var(--muted); }
+    .hl-text { font-weight: 600; }
+
+    /* ---------- セクション共通 ---------- */
+    .section { padding: 56px 0; }
+    .section.alt { background: var(--bg-alt); }
+    .section-title { font-size: 1.6rem; margin: 0 0 28px; }
+
+    /* ---------- 自己紹介 ---------- */
+    .about-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+    .box-label { color: var(--accent); font-size: 0.8rem; font-weight: 700; margin: 0 0 6px; }
+    .box-title { font-weight: 700; margin: 0; }
+    .box-note { color: var(--muted); font-size: 0.9rem; margin: 4px 0 0; }
+
+    /* ---------- 経歴（年表） ---------- */
+    .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+    .timeline::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: var(--border); }
+    .tl-item { position: relative; padding: 0 0 32px 34px; }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-item::before {
+      content: ""; position: absolute; left: 0; top: 6px; width: 14px; height: 14px; border-radius: 50%;
+      background: var(--bg-alt); border: 3px solid var(--accent); box-sizing: border-box;
+    }
+    .tl-item.current::before { background: var(--accent); }
+    .tl-period { color: var(--muted); font-size: 0.85rem; }
+    .tl-title { font-weight: 700; font-size: 1.15rem; margin: 2px 0 6px; }
+    .tl-points { margin: 0 0 10px; padding-left: 1.2em; color: var(--muted); font-size: 0.92rem; }
+    .tl-link { color: var(--accent); text-decoration: none; white-space: nowrap; font-weight: 600; }
+    .tl-link:hover { text-decoration: underline; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: 0.78rem; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); }
+
+    /* ---------- スキル ---------- */
+    .skill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .skill-group { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+    .skill-group h3 { margin: 0 0 10px; font-size: 1rem; padding-left: 10px; border-left: 4px solid var(--accent); line-height: 1.3; }
+    .skill-group { transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+    .skill-group:hover {
+      transform: translateY(-4px); border-color: var(--accent);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+    }
+    .skill-row { display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--border); }
+    .skill-body { flex: 1; min-width: 0; }
+    .skill-icon {
+      flex: none; width: 40px; height: 40px; border-radius: 10px; background: #ffffff;
+      border: 1px solid var(--border); display: grid; place-items: center;
+      transition: transform 0.2s ease;
+    }
+    .skill-icon img { width: 26px; height: 26px; display: block; }
+    .skill-icon.badge { background: var(--accent-soft); color: var(--accent); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.02em; }
+    .skill-row:hover .skill-icon { transform: scale(1.12) rotate(-4deg); }
+    /* 習熟度バー：画面に入ると左から順に伸びる */
+    .level span { position: relative; overflow: hidden; }
+    .level span.on { background: var(--dot-off); }
+    .level span.on::after {
+      content: ""; position: absolute; inset: 0; background: var(--accent);
+      transform: scaleX(0); transform-origin: left; transition: transform 0.45s ease-out;
+      transition-delay: calc(var(--i) * 0.12s);
+    }
+    .level.grow span.on::after { transform: scaleX(1); }
+    @media (prefers-reduced-motion: reduce) {
+      .skill-group, .skill-icon { transition: none; }
+      .skill-group:hover { transform: none; }
+      .skill-row:hover .skill-icon { transform: none; }
+      .level span.on::after { transition: none; transform: scaleX(1); }
+    }
+    .skill-row:first-of-type { border-top: 0; }
+    .skill-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .skill-name { font-weight: 600; }
+    .skill-meta { color: var(--muted); font-size: 0.82rem; white-space: nowrap; }
+    .level { display: flex; gap: 4px; margin: 6px 0 2px; }
+    .level span { width: 20px; height: 5px; border-radius: 3px; background: var(--dot-off); }
+    .level span.on { background: var(--accent); }
+    .skill-note { color: var(--muted); font-size: 0.88rem; margin: 2px 0 0; white-space: pre-line; }
+
+    /* ---------- 製品・プロジェクト ---------- */
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .card-title { font-weight: 700; font-size: 1.05rem; margin: 0; }
+    .card-meta { color: var(--muted); font-size: 0.82rem; white-space: nowrap; }
+    .card-note { color: var(--muted); font-size: 0.92rem; margin: 6px 0 12px; }
+    .card .tags { margin-top: auto; }
+    .sub-title { font-size: 1rem; margin: 36px 0 14px; color: var(--muted); }
+
+    /* ---------- 連絡先・フッター ---------- */
+    .contact p { color: var(--muted); margin: 0 0 18px; }
+    footer { border-top: 1px solid var(--border); padding: 24px 0; color: var(--muted); font-size: 0.82rem; }
+
+    /* ---------- スマホ ---------- */
+    @media (max-width: 760px) {
+      .container { padding: 0 16px; }
+      .nav .container { gap: 12px; }
+      .brand { font-size: 0.95rem; }
+      .hero { grid-template-columns: 1fr; padding-top: 40px; padding-bottom: 40px; gap: 28px; }
+      .section { padding: 40px 0; }
+      .section-title { font-size: 1.35rem; margin-bottom: 20px; }
+      .skill-grid { grid-template-columns: 1fr; }
+      .card-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <a class="brand" href="#top">Gen Okuyama</a>
+      <ul class="nav-links">
+        <li><a href="#about">自己紹介</a></li>
+        <li><a href="#career">経歴</a></li>
+        <li><a href="#skills">スキル</a></li>
+        <li><a href="#products">製品・制作</a></li>
+        <li><a href="#contact">連絡先</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="container hero" id="top">
+    <div>
+      <p class="eyebrow" id="role"></p>
+      <h1 id="name"></h1>
+      <p class="bio" id="bio"></p>
+      <div class="btns" id="hero-links"></div>
+    </div>
+    <aside class="highlights">
+      <h2>ハイライト</h2>
+      <ul id="highlights"></ul>
+    </aside>
+  </header>
+
+  <section class="section alt" id="about">
+    <div class="container">
+      <h2 class="section-title">自己紹介</h2>
+      <div class="about-grid" id="about-grid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="career">
+    <div class="container">
+      <h2 class="section-title">経歴</h2>
+      <ol class="timeline" id="timeline"></ol>
+    </div>
+  </section>
+
+  <section class="section alt" id="skills">
+    <div class="container">
+      <h2 class="section-title">スキル</h2>
+      <div class="skill-grid" id="skill-grid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="products">
+    <div class="container">
+      <h2 class="section-title">製品・制作</h2>
+      <div class="card-grid" id="product-grid"></div>
+      <h3 class="sub-title">個人開発</h3>
+      <div class="card-grid" id="project-grid"></div>
+    </div>
+  </section>
+
+  <section class="section alt contact" id="contact">
+    <div class="container">
+      <h2 class="section-title">連絡先</h2>
+      <p>お問い合わせは以下のアカウントからお願いします。</p>
+      <div class="btns" id="contact-links"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" id="footer"></div>
+  </footer>
+
+  <script>
+    // ============================================================
+    // ここから下のデータを書き換えるとページの内容が変わります
+    // ============================================================
+    const PROFILE = {
+      name: "Gen Okuyama",
+      role: "C++ 組み込みエンジニア",
+      bio: "C++ を軸に、医療機器や半導体テスターの装置制御・組み込みソフトウェアを開発しています。",
+      links: [
+        { label: "GitHub", url: "https://github.com/gen0980k-cmyk" },
+        { label: "LinkedIn", url: "https://www.linkedin.com/in/okuyama-gen-7a2706411" },
+      ],
+    };
+
+    // ヒーロー右側の「ハイライト」
+    const HIGHLIGHTS = [
+      { label: "現在", text: "半導体テスターの組み込みソフトウェア開発" },
+      { label: "製品", text: "医療機器（血管造影装置）のソフトウェア開発 約3年" },
+      { label: "特許", text: "X線診断装置の特許出願（筆頭発明者）" },
+      { label: "メイン言語", text: "C++（C++17 / C++23）4年目" },
+      { label: "英語", text: "CEFR B1・英語での実務コミュニケーション" },
+    ];
+
+    // 自己紹介のボックス
+    const ABOUT = [
+      { label: "専門", title: "装置制御・組み込み開発", note: "C++ による装置制御と、装置を操作する GUI の開発" },
+      { label: "勉強中", title: "AI と並走した開発", note: "GitHub Copilot・Cursor・Claude Code を使った開発" },
+      { label: "これからの挑戦", title: "自宅のスマートホーム化", note: "家をスマートホームにしてみたい" },
+    ];
+
+    // 経歴（新しい順）。current: true で丸が塗りつぶしになります
+    const TIMELINE = [
+      {
+        period: "2026年7月 – 現在",
+        title: "半導体テスターの組み込みソフトウェア開発",
+        current: true,
+        points: ["ドライバ内部の組み込みソフトウェア開発", "Scaled Agile Framework（SAFe）を採用したチームで開発", "英語の会議に参加"],
+        tags: ["C++", "Linux", "SAFe", "VS Code", "Cursor", "GitHub Copilot"],
+      },
+      {
+        period: "2023年4月 – 2026年6月",
+        title: "医療機器（血管造影装置）のソフトウェア開発",
+        points: [
+          "C++ による装置制御",
+          "C# / WPF・MFC による装置操作用 GUI の設計・実装",
+          "開発メンバーと対面で英語でやり取り",
+          { text: "特許出願「X線診断装置、X線検出器及び制御方法」（筆頭発明者, 2024年出願・2026年公開）", url: "https://patents.google.com/patent/JP2026057235A/ja", linkLabel: "Google Patents" },
+        ],
+        tags: ["C++", "C#", "WPF", "MFC", "Windows", "Visual Studio"],
+      },
+      {
+        period: "〜2023年3月　大学院",
+        title: "光計測の研究：縞投影法による三次元形状計測",
+        points: [
+          "企業との共同研究",
+          "学会発表「移動縞投影法を用いたイメージファイバーによる形状計測」（Optics & Photonics Japan 2022）",
+          { text: "学会発表「管体内壁からの連続縞投影画像の三次元フーリエ解析」（第82回 応用物理学会秋季学術講演会, 2021）", url: "https://doi.org/10.11470/jsapmeeting.2021.2.0_648", linkLabel: "予稿（J-STAGE）" },
+        ],
+        tags: ["光計測", "形状計測", "縞投影法", "三次元フーリエ解析"],
+      },
+    ];
+
+    // スキル名 → ロゴ（devicon のアイコン名）。ここに無いものは文字のバッジになります
+    const ICON_BASE = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/";
+    const ICONS = {
+      "C++": "cplusplus/cplusplus-original",
+      "C#": "csharp/csharp-original",
+      "WPF": "dot-net/dot-net-original",
+      "GitHub Copilot": "githubcopilot/githubcopilot-plain",
+      "Cursor": "cursor/cursor-original",
+      "Claude Code": "claude/claude-original",
+      "Windows": "windows11/windows11-original",
+      "Linux": "linux/linux-original",
+      "VS Code": "vscode/vscode-original",
+      "Visual Studio": "visualstudio/visualstudio-original",
+      "Git": "git/git-original",
+      "SVN": "subversion/subversion-original",
+    };
+    // ロゴが無い項目のバッジの文字
+    const BADGES = {
+      "MFC": "MFC", "TCP/IP": "IP", "SAFe": "SAFe", "日本語": "JA", "英語": "EN",
+      "GitHub Copilot": "GC", "Claude Code": "CC", "VS Code": "VSC", "Visual Studio": "VS",
+      "Windows": "Win", "Linux": "Lnx", "Cursor": "Cur",
+    };
+
+    // スキル。level: 1〜5（省略するとバーなし）、meta: 右上の補足
+    const SKILLS = [
+      {
+        group: "プログラミング言語",
+        items: [
+          { name: "C++", level: 4, meta: "4年目", note: "業務で一貫して使っているメイン言語（C++17 / C++23）" },
+          { name: "C#", level: 2, meta: "", note: "GUI の設計で使用" },
+        ],
+      },
+      {
+        group: "フレームワーク",
+        items: [
+          { name: "WPF", note: "C# による装置操作用 GUI の開発" },
+          { name: "MFC", note: "C++ による Windows GUI の開発" },
+        ],
+      },
+      {
+        group: "AI ツール",
+        items: [
+          { name: "GitHub Copilot", note: "業務でメインに使用（コーディング・テスト作成・分析）" },
+          { name: "Cursor", note: "業務でメインに使用（コーディング・テスト作成・分析）" },
+          { name: "Claude Code", note: "個人開発で使用" },
+        ],
+      },
+      {
+        group: "OS",
+        items: [
+          { name: "Windows", meta: "約3年" },
+          { name: "Linux", meta: "約半年" },
+        ],
+      },
+      {
+        group: "開発環境",
+        items: [
+          { name: "VS Code", note: "現在のメイン環境" },
+          { name: "Visual Studio", meta: "約3年" },
+        ],
+      },
+      {
+        group: "開発手法",
+        items: [
+          { name: "SAFe", meta: "2026年〜", note: "Scaled Agile Framework を採用したチームで開発" },
+        ],
+      },
+      {
+        group: "バージョン管理・通信",
+        items: [
+          { name: "Git" },
+          { name: "SVN" },
+          { name: "TCP/IP", note: "通信処理の実装（少し使った程度）" },
+        ],
+      },
+      {
+        group: "語学",
+        items: [
+          { name: "日本語", note: "ネイティブ" },
+          { name: "英語", meta: "CEFR B1", note: "・約3年：開発メンバーと対面で英語でやり取り\n・約半年：英語の会議に参加" },
+        ],
+      },
+    ];
+
+    // 開発に携わった製品
+    const PRODUCTS = [
+      { title: "半導体テスター", meta: "約半年〜現在", note: "ドライバ内部の組み込みソフトウェア開発", tags: ["C++", "Linux", "組み込み"] },
+      { title: "血管造影装置", meta: "約3年", note: "医療機器（Vascular Angio）のソフトウェア開発。装置制御と GUI を担当", tags: ["C++", "C#", "WPF", "MFC"] },
+    ];
+
+    // 個人開発
+    const PROJECTS = [
+      { title: "就業時間管理アプリ", meta: "", note: "家族の就業時間を管理するアプリ", tags: ["Claude Code"] },
+    ];
+    // ============================================================
+
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const $ = (id) => document.getElementById(id);
+    const tags = (list) => list?.length ? `<div class="tags">${list.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : "";
+    const linkBtns = (primaryFirst) => PROFILE.links
+      .map((l, i) => `<a class="btn${primaryFirst && i === 0 ? " primary" : ""}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`)
+      .join("");
+
+    $("role").textContent = PROFILE.role;
+    $("name").textContent = PROFILE.name;
+    $("bio").textContent = PROFILE.bio;
+    $("hero-links").innerHTML = linkBtns(true);
+    $("contact-links").innerHTML = linkBtns(false);
+
+    $("highlights").innerHTML = HIGHLIGHTS.map((h) => `
+      <li><span class="hl-mark"></span><div><div class="hl-label">${esc(h.label)}</div><div class="hl-text">${esc(h.text)}</div></div></li>`).join("");
+
+    $("about-grid").innerHTML = ABOUT.map((a) => `
+      <div class="box"><p class="box-label">${esc(a.label)}</p><p class="box-title">${esc(a.title)}</p>${a.note ? `<p class="box-note">${esc(a.note)}</p>` : ""}</div>`).join("");
+
+    $("timeline").innerHTML = TIMELINE.map((e) => `
+      <li class="tl-item${e.current ? " current" : ""}">
+        <div class="tl-period">${esc(e.period)}</div>
+        <div class="tl-title">${esc(e.title)}</div>
+        ${e.points?.length ? `<ul class="tl-points">${e.points.map((p) => typeof p === "string"
+          ? `<li>${esc(p)}</li>`
+          : `<li>${esc(p.text)} <a class="tl-link" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.linkLabel || "リンク")} ↗</a></li>`).join("")}</ul>` : ""}
+        ${tags(e.tags)}
+      </li>`).join("");
+
+    // ロゴ画像。読み込めなかったときは文字のバッジに切り替えます
+    const badgeText = (name) => BADGES[name] || name.replace(/[^A-Za-z0-9+#]/g, "").slice(0, 3) || name.slice(0, 1);
+    const skillIcon = (name) => ICONS[name]
+      ? `<span class="skill-icon"><img src="${ICON_BASE}${ICONS[name]}.svg" alt="" loading="lazy" data-badge="${esc(badgeText(name))}" onerror="this.parentElement.classList.add('badge');this.parentElement.textContent=this.dataset.badge"></span>`
+      : `<span class="skill-icon badge">${esc(badgeText(name))}</span>`;
+
+    $("skill-grid").innerHTML = SKILLS.map((g) => `
+      <div class="skill-group">
+        <h3>${esc(g.group)}</h3>
+        ${g.items.map((s) => `
+          <div class="skill-row">
+            ${skillIcon(s.name)}
+            <div class="skill-body">
+              <div class="skill-head"><span class="skill-name">${esc(s.name)}</span>${s.meta ? `<span class="skill-meta">${esc(s.meta)}</span>` : ""}</div>
+              ${s.level ? `<div class="level" aria-label="習熟度 ${s.level} / 5">${[1, 2, 3, 4, 5].map((i) => `<span class="${i <= s.level ? "on" : ""}" style="--i:${i - 1}"></span>`).join("")}</div>` : ""}
+              ${s.note ? `<p class="skill-note">${esc(s.note)}</p>` : ""}
+            </div>
+          </div>`).join("")}
+      </div>`).join("");
+
+    // 習熟度バーが画面に入ったら伸ばす
+    const levels = document.querySelectorAll(".level");
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add("grow"); io.unobserve(en.target); }
+      }), { threshold: 0.6 });
+      levels.forEach((el) => io.observe(el));
+    } else {
+      levels.forEach((el) => el.classList.add("grow"));
+    }
+
+    const cards = (list) => list.map((c) => `
+      <div class="card">
+        <div class="card-head"><p class="card-title">${esc(c.title)}</p>${c.meta ? `<span class="card-meta">${esc(c.meta)}</span>` : ""}</div>
+        <p class="card-note">${esc(c.note)}</p>
+        ${tags(c.tags)}
+      </div>`).join("");
+    $("product-grid").innerHTML = cards(PRODUCTS);
+    $("project-grid").innerHTML = cards(PROJECTS);
+
+    $("footer").textContent = `© ${new Date().getFullYear()} ${PROFILE.name}`;
+  </script>
+</body>
+</html>
