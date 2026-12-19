@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>G検定に挑戦する：まずは全体像をつかむ | Gen Okuyama</title>
+  <meta name="description" content="毎日 AI を使うソフトウェアエンジニアが、G検定の概要と出題範囲、受けようと思った理由をまとめました。">
+  <style>
+    /* 色と部品はポートフォリオ（../../index.html）に合わせています */
+    :root {
+      --bg: #f7f7f5; --bg-alt: #efefec; --surface: #ffffff; --text: #1d1d1f; --muted: #6b6b70;
+      --border: #e2e2de; --accent: #2f6fde; --nav-h: 56px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141416; --bg-alt: #1a1a1d; --surface: #202024; --text: #ececef; --muted: #9a9aa2;
+        --border: #2e2e34; --accent: #6c9cf0;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 12px); }
+    body {
+      margin: 0; background: var(--bg); color: var(--text); line-height: 1.8;
+      font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+    a { color: inherit; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    .text { max-width: 720px; }
+    .text p { margin: 0 0 1.1em; }
+    .text p:last-child { margin-bottom: 0; }
+
+    .nav {
+      position: sticky; top: 0; z-index: 10; height: var(--nav-h);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav .container { height: 100%; display: flex; align-items: center; gap: 24px; }
+    .brand { font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .nav-links {
+      display: flex; gap: 4px; margin: 0 0 0 auto; padding: 0; list-style: none;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a {
+      display: block; padding: 6px 10px; border-radius: 8px; text-decoration: none;
+      font-size: 0.9rem; color: var(--muted); white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--bg-alt); }
+
+    .hero { padding-top: 64px; padding-bottom: 56px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: start; }
+    .eyebrow { color: var(--accent); font-weight: 600; font-size: 0.95rem; margin: 0; }
+    .hero h1 { font-size: clamp(1.8rem, 4.6vw, 2.6rem); line-height: 1.3; margin: 6px 0 16px; }
+    .hero h1 span { display: inline-block; }
+    .lead { color: var(--muted); margin: 0 0 12px; }
+    .date { color: var(--muted); font-size: 0.85rem; margin: 0; }
+
+    .highlights { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .highlights h2 { margin: 0; padding: 12px 18px; font-size: 0.85rem; letter-spacing: 0.04em; background: var(--text); color: var(--bg); }
+    .highlights ul { list-style: none; margin: 0; padding: 0; }
+    .highlights li { display: flex; gap: 14px; padding: 12px 18px; border-top: 1px solid var(--border); }
+    .highlights li:first-child { border-top: 0; }
+    .hl-mark { flex: none; width: 10px; border-radius: 3px; background: var(--accent); }
+    .hl-label { font-size: 0.75rem; color: var(--muted); }
+    .hl-text { font-weight: 600; line-height: 1.5; }
+
+    .section { padding: 56px 0; }
+    .section.alt { background: var(--bg-alt); }
+    .section-title { font-size: 1.6rem; margin: 0 0 20px; line-height: 1.4; }
+    .sub-title { font-size: 1.05rem; margin: 32px 0 12px; }
+
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 24px 0; }
+    .box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+    .box h3 { margin: 0 0 8px; font-size: 1rem; padding-left: 10px; border-left: 4px solid var(--accent); line-height: 1.4; }
+    .box p { color: var(--muted); font-size: 0.92rem; margin: 0; }
+
+    .table-wrap { max-width: 720px; overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 10px 16px; border-top: 1px solid var(--border); vertical-align: top; }
+    tr:first-child > * { border-top: 0; }
+    thead th { color: var(--muted); font-size: 0.82rem; white-space: nowrap; }
+    tbody + tbody th, tbody th { white-space: nowrap; }
+    thead + tbody tr:first-child > * { border-top: 1px solid var(--border); }
+    .note { color: var(--muted); font-size: 0.85rem; max-width: 720px; margin: 12px 0 0; }
+    .text a, .note a { color: var(--accent); }
+
+    .btn {
+      display: inline-block; padding: 9px 18px; border-radius: 8px; text-decoration: none; margin-top: 24px;
+      font-size: 0.9rem; font-weight: 600; border: 1px solid var(--border); background: var(--surface);
+    }
+    .btn:hover { border-color: var(--accent); }
+    footer { border-top: 1px solid var(--border); padding: 24px 0; color: var(--muted); font-size: 0.82rem; }
+
+    @media (max-width: 760px) {
+      .container { padding: 0 16px; }
+      .nav .container { gap: 12px; }
+      .brand { font-size: 0.95rem; }
+      .hero { grid-template-columns: 1fr; padding-top: 40px; padding-bottom: 40px; gap: 28px; }
+      .section { padding: 40px 0; }
+      .section-title { font-size: 1.35rem; }
+      .grid { grid-template-columns: 1fr; }
+      th, td { padding: 10px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <a class="brand" href="../../index.html">Gen Okuyama</a>
+      <ul class="nav-links">
+        <li><a href="#why">理由</a></li>
+        <li><a href="#about">概要</a></li>
+        <li><a href="#topics">出題範囲</a></li>
+        <li><a href="#plan">進め方</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="container hero">
+    <div>
+      <p class="eyebrow">G検定 学習記録 #1</p>
+      <h1><span>G検定に挑戦する：</span><span>まずは全体像をつかむ</span></h1>
+      <p class="lead">毎日 AI を使っているのに、その正体はよく分かっていない。そんなエンジニアが G検定の勉強を始めます。初回は、試験の概要と出題範囲の整理です。</p>
+      <p class="date"><time datetime="2026-12-19">2026年12月19日</time></p>
+    </div>
+    <aside class="highlights">
+      <h2>G検定の要点</h2>
+      <ul>
+        <li><span class="hl-mark"></span><div><div class="hl-label">主催</div><div class="hl-text">日本ディープラーニング協会（JDLA）</div></div></li>
+        <li><span class="hl-mark"></span><div><div class="hl-label">受験資格</div><div class="hl-text">制限なし</div></div></li>
+        <li><span class="hl-mark"></span><div><div class="hl-label">受験方法</div><div class="hl-text">自宅でのオンライン受験、または会場受験</div></div></li>
+        <li><span class="hl-mark"></span><div><div class="hl-label">受験料（税込）</div><div class="hl-text">一般 13,200円・学生 5,500円</div></div></li>
+      </ul>
+    </aside>
+  </header>
+
+  <main>
+    <section class="section alt" id="why">
+      <div class="container">
+        <h2 class="section-title">受けようと思った理由</h2>
+        <div class="text">
+          <p>エンジニアリングの現場では、AI の普及が急速に進んでいます。私も毎日使っています。設計、実装、コードの調査、コードレビュー。調べた内容を図にして可視化するときにも活用しています。</p>
+          <p>ただ、「使っている」と「理解している」は別の話です。AI を理解していることを、周りに定量的に示せるものが欲しい。それが G検定に興味を持ったきっかけです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <h2 class="section-title">G検定とは</h2>
+        <div class="text">
+          <p>G検定（ジェネラリスト検定）は、ディープラーニングの基礎知識を持ち、それを事業にどう活かすかを判断できるかを問う試験です。モデルを実装する力を問う「E資格」とは違い、エンジニアに限らず、AI を活用する人全般に向けた内容になっています。</p>
+        </div>
+        <h3 class="sub-title">試験の形式</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th></th><th>オンライン</th><th>会場</th></tr></thead>
+            <tbody>
+              <tr><th>試験時間</th><td>100分</td><td>120分</td></tr>
+              <tr><th>問題数</th><td colspan="2">145問程度（多肢選択式）</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">オンラインで計算すると、1問あたり約40秒です。</p>
+        <h3 class="sub-title">これからの日程（オンライン・個人申込）</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>回</th><th>試験日</th><th>申込締切</th></tr></thead>
+            <tbody>
+              <tr><th>2027年 第1回</th><td>1月16日（土）</td><td>1月8日（金）</td></tr>
+              <tr><th>2027年 第2回</th><td>3月5日（金）・6日（土）</td><td>2月25日（木）</td></tr>
+              <tr><th>2027年 第3回</th><td>5月8日（土）</td><td>4月27日（火）</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">2026年12月19日時点の情報です。申し込む前に <a href="https://www.jdla.org/certificate/general/" target="_blank" rel="noopener">JDLA の公式ページ</a> で最新の内容を確認してください。</p>
+      </div>
+    </section>
+
+    <section class="section alt" id="topics">
+      <div class="container">
+        <h2 class="section-title">出題範囲を4つに分けてみる</h2>
+        <div class="text">
+          <p>公式のシラバスは「技術分野」と「法律・倫理分野」の2本立てで、項目はかなり細かく分かれています。全体像をつかむために、大きく4つにまとめました。</p>
+        </div>
+        <div class="grid">
+          <div class="box"><h3>1. AI の歴史と基本</h3><p>人工知能の定義、探索・推論、知識表現とエキスパートシステムなど</p></div>
+          <div class="box"><h3>2. 機械学習の手法</h3><p>教師あり学習、教師なし学習、強化学習、モデルの選択と評価など</p></div>
+          <div class="box"><h3>3. ディープラーニングの技術</h3><p>ニューラルネットワークの仕組み、畳み込み層や Attention などの要素技術、画像認識や自然言語処理、データ生成への応用など</p></div>
+          <div class="box"><h3>4. 法律と倫理</h3><p>個人情報保護法、著作権法、AI 開発の契約、公平性や透明性、AI ガバナンスなど</p></div>
+        </div>
+        <div class="text">
+          <p>このほか、AI プロジェクトの進め方や、数理・統計の知識も範囲に入っています。</p>
+          <p>どれが一番難しそうかと聞かれたら、正直なところ、4つとも難しそうです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="plan">
+      <div class="container">
+        <h2 class="section-title">勉強の進め方</h2>
+        <div class="text">
+          <p>目標は、4つの分野を体系的に、かつ短時間で学ぶことです。過去の出題傾向を分析し、出題されやすいところを重点的に理解していく予定です。</p>
+          <p>このサイトでは、トピックを1つずつ取り上げて、自分が理解していく過程を記事に残していきます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="goal">
+      <div class="container">
+        <h2 class="section-title">合格した先にやりたいこと</h2>
+        <div class="text">
+          <p>日常的に AI を使っていても、その正体が何なのかを理解しきれないまま使っている面が大きいと感じています。</p>
+          <p>たとえば、倫理的にやってはいけないことを、日々の業務の中で見分けられるようになること。それができれば、私だけでなく、開発組織のチームメンバー全員にとっても嬉しいことではないかと考えています。</p>
+        </div>
+        <a class="btn" href="../../index.html#articles">← 記事一覧に戻る</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container">© 2026 Gen Okuyama</div></footer>
+</body>
+</html>

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gen Okuyama | Portfolio</title>
   <meta name="description" content="C++ 組み込みエンジニア Gen Okuyama のポートフォリオ">
+  <meta name="google-site-verification" content="eTrZCuOclIBAH0qgUs1pBZtPnhu5g5V9Fpk3HsKdANA" />
   <style>
     :root {
       --bg: #f7f7f5;
@@ -169,6 +170,15 @@
     .card .tags { margin-top: auto; }
     .sub-title { font-size: 1rem; margin: 36px 0 14px; color: var(--muted); }
 
+    /* ---------- 記事一覧 ---------- */
+    .article-list { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .article-list li + li { border-top: 1px solid var(--border); }
+    .article-list a { display: grid; grid-template-columns: 7em 1fr auto; gap: 4px 20px; align-items: baseline; padding: 18px 20px; text-decoration: none; }
+    .article-list a:hover .article-title, .article-list a:focus-visible .article-title { color: var(--accent); }
+    .article-date { color: var(--muted); font-size: 0.85rem; }
+    .article-title { font-weight: 700; font-size: 1.05rem; }
+    .article-note { color: var(--muted); font-size: 0.92rem; margin: 2px 0 0; }
+
     /* ---------- 連絡先・フッター ---------- */
     .contact p { color: var(--muted); margin: 0 0 18px; }
     footer { border-top: 1px solid var(--border); padding: 24px 0; color: var(--muted); font-size: 0.82rem; }
@@ -183,6 +193,7 @@
       .section-title { font-size: 1.35rem; margin-bottom: 20px; }
       .skill-grid { grid-template-columns: 1fr; }
       .card-grid { grid-template-columns: 1fr; }
+      .article-list a { grid-template-columns: 1fr; padding: 16px; }
     }
   </style>
 </head>
@@ -195,6 +206,7 @@
         <li><a href="#career">経歴</a></li>
         <li><a href="#skills">スキル</a></li>
         <li><a href="#products">製品・制作</a></li>
+        <li><a href="#articles">記事</a></li>
         <li><a href="#contact">連絡先</a></li>
       </ul>
     </div>
@@ -243,7 +255,14 @@
     </div>
   </section>
 
-  <section class="section alt contact" id="contact">
+  <section class="section alt" id="articles">
+    <div class="container">
+      <h2 class="section-title">記事一覧</h2>
+      <ul class="article-list" id="article-list"></ul>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
     <div class="container">
       <h2 class="section-title">連絡先</h2>
       <p>お問い合わせは以下のアカウントからお願いします。</p>
@@ -411,6 +430,11 @@
     const PROJECTS = [
       { title: "就業時間管理アプリ", meta: "", note: "家族の就業時間を管理するアプリ", tags: ["Claude Code"] },
     ];
+
+    // 記事一覧。1行足すと一覧に増えます（date の新しい順に自動で並びます）
+    const ARTICLES = [
+      { title: "G検定に挑戦する：まずは全体像をつかむ", date: "2026-12-19", note: "G検定の概要と出題範囲、受けようと思った理由", tags: ["G検定", "AI"], url: "articles/g-kentei/index.html" },
+    ];
     // ============================================================
 
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -481,6 +505,12 @@
       </div>`).join("");
     $("product-grid").innerHTML = cards(PRODUCTS);
     $("project-grid").innerHTML = cards(PROJECTS);
+    $("article-list").innerHTML = [...ARTICLES].sort((a, b) => b.date.localeCompare(a.date)).map((a) => `
+      <li><a href="${esc(a.url)}">
+        <time class="article-date" datetime="${esc(a.date)}">${esc(a.date.replaceAll("-", "."))}</time>
+        <div><div class="article-title">${esc(a.title)}</div><p class="article-note">${esc(a.note)}</p></div>
+        ${tags(a.tags)}
+      </a></li>`).join("");
 
     $("footer").textContent = `© ${new Date().getFullYear()} ${PROFILE.name}`;
   </script>
